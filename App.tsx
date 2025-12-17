@@ -3,12 +3,11 @@ import Sidebar from './components/Sidebar';
 import RightSidebar from './components/RightSidebar';
 import LessonPath from './components/LessonPath';
 import QuizInterface from './components/QuizInterface';
-import LoginScreen from './components/LoginScreen';
 import { ViewState, UserStats } from './types';
 import { SAMPLE_QUIZ } from './constants';
 
 const App: React.FC = () => {
-  const [view, setView] = useState<ViewState>(ViewState.LOGIN);
+  const [view, setView] = useState<ViewState>(ViewState.DASHBOARD);
   const [activeTab, setActiveTab] = useState('study');
   const [userStats, setUserStats] = useState<UserStats>({
     hearts: 5,
@@ -40,11 +39,6 @@ const App: React.FC = () => {
         setUserStats(prev => ({ ...prev, hearts: Math.max(0, prev.hearts - 1) }));
     }
   };
-
-  // Render view logic
-  if (view === ViewState.LOGIN) {
-    return <LoginScreen onLogin={() => setView(ViewState.DASHBOARD)} />;
-  }
 
   if (view === ViewState.QUIZ) {
     return (
